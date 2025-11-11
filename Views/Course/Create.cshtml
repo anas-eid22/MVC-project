@@ -1,0 +1,37 @@
+@model Course
+
+@{
+    ViewData["Title"] = "Create Course";
+    ViewData["Action"] = "Create";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-dark">
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>Create Course
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <partial name="_CourseFormPV" model="@Model" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+        });
+    </script>
+}

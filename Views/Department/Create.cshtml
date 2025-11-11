@@ -1,0 +1,17 @@
+﻿@model mvcLab.Models.Department
+
+@{
+    ViewData["Title"] = "Create Department";
+}
+
+<h1>Create Department</h1>
+
+<form asp-action="Create">
+    <partial name="_DepartmentFormPv" model="Model" />
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

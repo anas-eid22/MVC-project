@@ -1,0 +1,51 @@
+@model mvcLab.Models.Instructor
+
+@{
+    ViewData["Title"] = "Instructor Details";
+}
+
+<h1>Instructor Details</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Address)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Address)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Age)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Age)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Salary)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Salary)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Degree)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Degree)</dd>
+
+        <dt class="col-sm-2">Department</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Department.Name)</dd>
+
+        <dt class="col-sm-2">Courses</dt>
+        <dd class="col-sm-10">
+            @if (Model.InstructorCourses?.Any() == true)
+            {
+                <ul>
+                    @foreach (var course in Model.InstructorCourses.Select(ic => ic.Course))
+                    {
+                        <li>@course.Name</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span>No courses assigned</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

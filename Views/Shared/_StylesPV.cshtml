@@ -1,0 +1,86 @@
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e74c3c;
+    }
+
+    .sidebar {
+        background: var(--primary-color);
+        min-height: 100vh;
+        position: fixed;
+        padding-top: 1rem;
+        transition: all 0.3s;
+    }
+
+    .sidebar-collapsed {
+        margin-left: -250px;
+    }
+
+    .content-wrapper {
+        margin-left: 250px;
+        transition: all 0.3s;
+    }
+
+    .content-expanded {
+        margin-left: 0;
+    }
+
+    .sidebar-link {
+        color: #ecf0f1;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+    }
+
+    .sidebar-link:hover {
+        background: var(--secondary-color);
+        color: white;
+        text-decoration: none;
+    }
+
+    .sidebar-link.active {
+        background: var(--secondary-color);
+    }
+
+    .sidebar-link i {
+        margin-right: 10px;
+    }
+
+    .top-nav {
+        background: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .nav-title {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+    }
+
+    .breadcrumb-item.active {
+        color: var(--secondary-color);
+    }
+
+    .loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 9999;
+    }
+
+    .spinner-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+</style>

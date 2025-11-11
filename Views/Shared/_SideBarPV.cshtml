@@ -1,0 +1,68 @@
+<div class="sidebar" id="sidebar">
+    <div class="d-flex justify-content-center mb-4">
+        <img src="~/images/logo.png" alt="Logo" height="60" />
+    </div>
+
+    <div class="nav flex-column">
+        <!-- Dashboard - ???? ?????? -->
+        <a href="@Url.Action("Index", "Home")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Home" ? "active" : "")">
+            <i class="bi bi-house-door"></i> Dashboard
+        </a>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <!-- Students - Admin & Student -->
+            @if (User.IsInRole("Admin") || User.IsInRole("Student"))
+            {
+                <a href="@Url.Action("Index", "Student")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Student" ? "active" : "")">
+                    <i class="bi bi-people"></i> Students
+                </a>
+            }
+
+            <!-- Courses - ?????? -->
+            <a href="@Url.Action("Index", "Course")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Course" ? "active" : "")">
+                <i class="bi bi-book"></i> Courses
+            </a>
+
+            <!-- Departments - Admin ??? -->
+            @if (User.IsInRole("Admin"))
+            {
+                <a href="@Url.Action("Index", "Department")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Department" ? "active" : "")">
+                    <i class="bi bi-building"></i> Departments
+                </a>
+
+                <!-- Roles Management - Admin ??? -->
+                <a href="@Url.Action("Index", "Role")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Role" ? "active" : "")">
+                    <i class="bi bi-shield-check"></i> Roles Management
+                </a>
+            }
+
+            <!-- Instructors - Admin & Instructor -->
+            @if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+            {
+                <a href="@Url.Action("Index", "Instructor")" class="sidebar-link @(ViewContext.RouteData.Values["Controller"].ToString() == "Instructor" ? "active" : "")">
+                    <i class="bi bi-person-badge"></i> Instructors
+                </a>
+            }
+
+            <!-- ??? Role ???????? ?????? -->
+            <div class="mt-4 px-3">
+                <small class="text-muted">
+                    <i class="bi bi-person-circle"></i> Logged in as:
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span class="badge bg-danger">Admin</span>
+                    }
+                    else if (User.IsInRole("Instructor"))
+                    {
+                        <span class="badge bg-info">Instructor</span>
+                    }
+                    else if (User.IsInRole("Student"))
+                    {
+                        <span class="badge bg-success">Student</span>
+                    }
+                </small>
+            </div>
+        }
+    </div>
+</div>

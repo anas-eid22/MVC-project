@@ -1,0 +1,21 @@
+﻿@model mvcLab.ViewModels.RoleVM
+
+<form asp-action="@ViewData["Action"]" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @if (ViewData["Action"]?.ToString() == "Edit")
+    {
+        <input type="hidden" name="id" value="@ViewData["RoleId"]" />
+    }
+
+    <div class="mb-3">
+        <label asp-for="RoleName" class="form-label">Role Name</label>
+        <input asp-for="RoleName" class="form-control" />
+        <span asp-validation-for="RoleName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        @(ViewData["Action"]?.ToString() == "Edit" ? "Update Role" : "Create Role")
+    </button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

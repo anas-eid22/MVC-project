@@ -1,0 +1,96 @@
+@model Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">Course Details</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Degree)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Degree)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.MinDegree)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MinDegree)</dd>
+                    </dl>
+
+                    <div class="mt-4">
+                        <h4>Enrolled Students</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Grade</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var enrollment in Model.StudCourses ?? Enumerable.Empty<StudCourse>())
+                                    {
+                                        <tr>
+                                            <td>@enrollment.Student?.Name</td>
+                                            <td>@enrollment.Grade</td>
+                                            <td>
+                                                @if ((decimal)enrollment.Grade >= Model.MinDegree)
+                                                {
+                                                    <span class="badge bg-success">Passed</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Failed</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h4>Course Instructors</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var instructor in Model.InstructorCourses ?? Enumerable.Empty<InstructorCourse>())
+                                    {
+                                        <tr>
+                                            <td>@instructor.Instructor?.Name</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model.Num" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+﻿@model IEnumerable<mvcLab.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<h1>Departments</h1>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Create New</a>
+    }
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Manager)</th>
+            <th>@Html.DisplayNameFor(model => model.Location)</th>
+            <th>Courses</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Name</td>
+                <td>@d.Manager</td>
+                <td>@d.Location</td>
+                <td>
+                    @if (d.DepartmentCourses?.Any() == true)
+                    {
+                        <ul>
+                            @foreach (var c in d.DepartmentCourses.Select(dc => dc.Course))
+                            {
+                                <li>@c.Name</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>—</span>
+                    }
+                </td>
+                <td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-warning">Edit</a>
+                                
+                                <a asp-action = "Delete" asp-route-id = "@d.Id" class= "btn btn-danger"
+                                onclick = "return confirm('Are you sure you want to delete this department?')" > Delete </a> 
+                                }
+                <a asp-action="Details" asp-route-id="@d.Id" class="btn btn-info">Details</a>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>

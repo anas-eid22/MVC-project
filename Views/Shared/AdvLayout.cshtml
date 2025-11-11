@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Education Management System</title>
+
+    <partial name="_StylesPV" />
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="spinner-wrapper">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <partial name="_SideBarPV" />
+
+    <!-- Main Content -->
+    <div class="content-wrapper" id="content">
+        <!-- Top Navigation and Breadcrumbs -->
+        <partial name="_TopNavPV" />
+
+        <!-- Main Content Area -->
+        <div class="container-fluid p-4">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <partial name="_ScriptsPV" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "bootstrap@5.3.2",
+      "destination": "wwwroot/lib/bootstrap/"
+    },
+    {
+      "library": "bootstrap-icons@1.11.2",
+      "destination": "wwwroot/lib/bootstrap-icons/"
+    },
+    {
+      "library": "jquery@3.7.1",
+      "destination": "wwwroot/lib/jquery/"
+    }
+  ],
+  "styles": [
+    {
+      "include": "wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "destination": "wwwroot/css/"
+    },
+    {
+      "include": "wwwroot/lib/bootstrap-icons/font/bootstrap-icons.css",
+      "destination": "wwwroot/css/"
+    }
+  ],
+  "scripts": [
+    {
+      "include": "wwwroot/lib/jquery/jquery.min.js",
+      "destination": "wwwroot/js/"
+    },
+    {
+      "include": "wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "destination": "wwwroot/js/"
+    }
+  ],
+  "assets": [
+    {
+      "include": "wwwroot/images/logo.png",
+      "destination": "wwwroot/images/"
+    }
+  ]
+}

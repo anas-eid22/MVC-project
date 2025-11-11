@@ -1,0 +1,104 @@
+@model Course
+
+<form asp-action="@ViewData["Action"]" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @if (ViewData["Action"]?.ToString() == "Edit")
+    {
+        <input type="hidden" asp-for="Num" />
+    }
+
+    <div class="form-group mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Degree" class="form-label"></label>
+        <input asp-for="Degree" class="form-control" type="number" min="0" max="100" step="0.5" />
+        <span asp-validation-for="Degree" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="MinDegree" class="form-label"></label>
+        <input asp-for="MinDegree" class="form-control" type="number" min="0" max="100" step="0.5" />
+        <span asp-validation-for="MinDegree" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Assign Instructors</label>
+        @{
+            var selectedInstructors = ViewBag.SelectedInstructors as List<int> ?? new List<int>();
+        }
+
+        @foreach (var ins in (IEnumerable<Instructor>)ViewBag.Instructors)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="selectedInstructors"
+                       value="@ins.Id" id="ins@(ins.Id)"
+                       @(selectedInstructors.Contains(ins.Id) ? "checked" : "") />
+                <label class="form-check-label" for="ins@(ins.Id)">
+                    @ins.Name
+                </label>
+            </div>
+        }
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Departments</label>
+        <div class="row g-3">
+            @foreach (var dept in (MultiSelectList)ViewBag.Departments)
+            {
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" 
+                               name="selectedDepartments" value="@dept.Value" 
+                               id="dept@(dept.Value)"
+                               @(Model.DepartmentCourses?.Any(dc => dc.DepartmentId.ToString() == dept.Value) == true ? "checked" : "") />
+                        <label class="form-check-label" for="dept@(dept.Value)">
+                            @dept.Text
+                        </label>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="form-group d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+        <button type="submit" class="btn @(ViewData["Action"]?.ToString() == "Edit" ? "btn-warning" : "btn-primary")">
+            <i class="bi bi-save"></i> @(ViewData["Action"]?.ToString() == "Edit" ? "Save Changes" : "Create Course")
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('form').submit(function (e) {
+                var degree = parseFloat($('#Degree').val());
+                var minDegree = parseFloat($('#MinDegree').val());
+
+                if (minDegree > degree) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Error',
+                        text: 'Minimum degree cannot be greater than total degree!'
+                    });
+                    return false;
+                }
+                return true;
+            });
+        });
+    </script>
+}
